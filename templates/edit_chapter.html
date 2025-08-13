@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Chapter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.tiny.cloud/1/yac90js0j945mvfsfvf5f37irqzygq433ye3rld0u7ginp5w/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+    <script>
+      tinymce.init({
+        selector: '#mytextarea',
+        height: 500
+      });
+
+      function generateContent() {
+          const prompt = document.getElementById('ai-prompt').value;
+          fetch('/api/generate_content', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ prompt: prompt }),
+          })
+          .then(response => response.json())
+          .then(data => {
+              tinymce.activeEditor.setContent(data.content);
+          })
+          .catch((error) => {
+              console.error('Error:', error);
+          });
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Editing: {{ chapter.title }}</h1>
+
+        <div>
+            <h2>AI Content Generation</h2>
+            <input type="text" id="ai-prompt" placeholder="Enter your idea or prompt here...">
+            <button type="button" onclick="generateContent()">Generate with AI</button>
+        </div>
+
+        <hr>
+
+        <form action="{{ url_for('save_chapter', book_id=book_id, chapter_id=chapter_id) }}" method="post">
+            <textarea id="mytextarea" name="content">{{ chapter.content }}</textarea>
+            <br>
+            <button type="submit">Save</button>
+        </form>
+        <a href="{{ url_for('view_book', book_id=book_id) }}">Cancel</a>
+    </div>
+</body>
+</html>

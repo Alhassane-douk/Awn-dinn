@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 12pt;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #333;
+            text-align: center;
+        }
+        h1 {
+            font-size: 36pt;
+            margin-bottom: 2cm;
+        }
+        h2 {
+            font-size: 24pt;
+            margin-top: 2cm;
+            margin-bottom: 1cm;
+            page-break-before: always;
+        }
+        .chapter-content {
+            text-align: justify;
+        }
+        .title-page {
+            text-align: center;
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    <div class="title-page">
+        <h1>{{ book.title }}</h1>
+    </div>
+
+    {% for chapter_id, chapter in book.chapters.items() %}
+        <h2>{{ chapter.title }}</h2>
+        <div class="chapter-content">
+            {{ chapter.content|safe }}
+        </div>
+    {% endfor %}
+</body>
+</html>
